@@ -17,7 +17,7 @@ export const company = {
     'Incorporated by public deed of 11 December 2026 before the Vera notary Jorge Cadórniga Díaz, protocol no. 2568. Registration with the Almería Commercial Registry in progress.',
   email: '[correo@dominio.es]',
   founderName: 'Lee Wakeman',
-  linkedin: 'https://www.linkedin.com/in/lee-wakeman-986585208/',
+  linkedin: 'https://www.linkedin.com/in/lee-wakeman/',
 };
 
 /** False while a value is still a [placeholder]. */
