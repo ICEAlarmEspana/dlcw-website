@@ -1,0 +1,20 @@
+---
+import Icon from './Icon.astro';
+import { serviceIds, servicePath, type Lang, type ServiceId } from '../i18n/routes';
+import { services } from '../i18n/services';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang; exclude?: ServiceId }
+const { lang, exclude } = Astro.props;
+const t = ui[lang];
+const ids = serviceIds.filter((id) => id !== exclude);
+---
+<div class="grid">
+  {ids.map((id) => (
+    <a class="card card-link" href={servicePath(id, lang)}>
+      <span class="icon-tile"><Icon name={id} size={24} /></span>
+      <h3>{services[lang][id].title}</h3>
+      <p>{services[lang][id].short}</p>
+      <span class="more">{t.moreInfo} <Icon name="arrow" size={18} /></span>
+    </a>
+  ))}
+</div>

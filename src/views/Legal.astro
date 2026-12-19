@@ -1,0 +1,118 @@
+---
+// DRAFT legal texts. Have them checked by the gestor or a lawyer before launch,
+// and fill in every [bracket] in src/i18n/ui.ts (company).
+import Base from '../layouts/Base.astro';
+import { routes, type Lang } from '../i18n/routes';
+import { company } from '../i18n/ui';
+interface Props { lang: Lang; kind: 'legal' | 'privacy' | 'cookies' }
+const { lang, kind } = Astro.props;
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const titles = {
+  es: { legal: 'Aviso legal', privacy: 'Política de privacidad', cookies: 'Política de cookies' },
+  en: { legal: 'Legal notice', privacy: 'Privacy policy', cookies: 'Cookie policy' },
+}[lang];
+const updated = lang === 'es' ? 'Última actualización: diciembre de 2026' : 'Last updated: December 2026';
+const c = company;
+---
+<Base lang={lang} title={titles[kind]} description={titles[kind]} alt={routes[kind][other]}>
+  <section class="page-hero">
+    <div class="container hero-inner">
+      <h1>{titles[kind]}</h1>
+      <p class="lead">{updated}</p>
+    </div>
+  </section>
+  <section class="section section-white">
+    <div class="container prose">
+      {kind === 'legal' && lang === 'es' && (
+        <Fragment>
+          <p>En cumplimiento del artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE), se informa de los datos del titular de este sitio web:</p>
+          <ul>
+            <li><strong>Titular:</strong> {c.legalName}</li>
+            <li><strong>CIF:</strong> {c.cif}</li>
+            <li><strong>Domicilio social:</strong> {c.address}</li>
+            <li><strong>Datos registrales:</strong> {c.registry}</li>
+            <li><strong>Correo electrónico:</strong> {c.email}</li>
+          </ul>
+          <h2>Uso del sitio web</h2>
+          <p>El acceso a este sitio web es gratuito y atribuye la condición de usuario, que acepta este aviso legal. El usuario se compromete a hacer un uso adecuado de los contenidos y a no emplearlos para actividades ilícitas.</p>
+          <h2>Propiedad intelectual e industrial</h2>
+          <p>Los textos, diseños, logotipos y demás elementos de este sitio web son propiedad de {c.legalName} o se utilizan con autorización. Queda prohibida su reproducción, distribución o modificación sin autorización expresa.</p>
+          <h2>Responsabilidad</h2>
+          <p>{c.legalName} no se hace responsable de los daños derivados del uso de este sitio web ni de los contenidos de sitios de terceros enlazados desde él. La información publicada tiene carácter general y no constituye asesoramiento profesional para un caso concreto.</p>
+          <h2>Legislación aplicable</h2>
+          <p>Este aviso legal se rige por la legislación española. Para cualquier controversia, las partes se someten a los juzgados y tribunales que correspondan conforme a la ley.</p>
+        </Fragment>
+      )}
+      {kind === 'legal' && lang === 'en' && (
+        <Fragment>
+          <p>In accordance with article 10 of Spanish Law 34/2002 on information society services and electronic commerce (LSSI-CE), the owner of this website is:</p>
+          <ul>
+            <li><strong>Owner:</strong> {c.legalName}</li>
+            <li><strong>Tax ID (CIF):</strong> {c.cif}</li>
+            <li><strong>Registered office:</strong> {c.address}</li>
+            <li><strong>Registry details:</strong> {c.registry}</li>
+            <li><strong>Email:</strong> {c.email}</li>
+          </ul>
+          <h2>Use of the website</h2>
+          <p>Access to this website is free of charge. By using it you accept this legal notice and agree to use its content appropriately and lawfully.</p>
+          <h2>Intellectual property</h2>
+          <p>The texts, designs, logos and other elements of this website belong to {c.legalName} or are used with permission. They may not be reproduced, distributed or modified without express authorisation.</p>
+          <h2>Liability</h2>
+          <p>{c.legalName} is not liable for damage arising from the use of this website or for the content of third-party websites linked from it. The information published is general and does not constitute professional advice for any specific case.</p>
+          <h2>Applicable law</h2>
+          <p>This legal notice is governed by Spanish law. The Spanish version prevails in case of any discrepancy.</p>
+        </Fragment>
+      )}
+
+      {kind === 'privacy' && lang === 'es' && (
+        <Fragment>
+          <p>Esta política explica cómo trata {c.legalName} los datos personales que nos facilita a través de este sitio web, conforme al Reglamento (UE) 2016/679 (RGPD) y a la Ley Orgánica 3/2018 (LOPDGDD).</p>
+          <h2>Responsable del tratamiento</h2>
+          <p>{c.legalName}, CIF {c.cif}, {c.address}. Contacto: {c.email}.</p>
+          <h2>Qué datos tratamos y para qué</h2>
+          <p>Los datos que usted introduce en el formulario de contacto (nombre, empresa, correo electrónico, teléfono y mensaje) se utilizan únicamente para responder a su solicitud y, en su caso, enviarle el presupuesto solicitado.</p>
+          <h2>Base jurídica</h2>
+          <p>Su consentimiento al enviar el formulario y, cuando corresponda, la aplicación de medidas precontractuales a petición suya (artículo 6.1.a y 6.1.b del RGPD).</p>
+          <h2>Conservación</h2>
+          <p>Conservamos los datos el tiempo necesario para atender su solicitud y, después, durante los plazos legales que resulten aplicables.</p>
+          <h2>Destinatarios</h2>
+          <p>No cedemos sus datos a terceros salvo obligación legal. Podrán acceder a ellos los proveedores que nos prestan servicios de alojamiento y correo, con los que tenemos firmados los contratos de encargo de tratamiento necesarios, dentro del Espacio Económico Europeo o con garantías adecuadas.</p>
+          <h2>Sus derechos</h2>
+          <p>Puede ejercer sus derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad escribiendo a {c.email}. Si considera que no hemos atendido correctamente su solicitud, puede presentar una reclamación ante la Agencia Española de Protección de Datos (www.aepd.es).</p>
+        </Fragment>
+      )}
+      {kind === 'privacy' && lang === 'en' && (
+        <Fragment>
+          <p>This policy explains how {c.legalName} handles the personal data you give us through this website, under Regulation (EU) 2016/679 (GDPR) and Spanish Organic Law 3/2018 (LOPDGDD).</p>
+          <h2>Data controller</h2>
+          <p>{c.legalName}, CIF {c.cif}, {c.address}. Contact: {c.email}.</p>
+          <h2>What data we use and why</h2>
+          <p>The details you enter in the contact form (name, company, email, phone and message) are used only to reply to your request and, where relevant, to send you the quote you asked for.</p>
+          <h2>Legal basis</h2>
+          <p>Your consent when you send the form and, where applicable, steps taken at your request before entering into a contract (article 6.1.a and 6.1.b GDPR).</p>
+          <h2>How long we keep it</h2>
+          <p>We keep your data for as long as needed to handle your request and then for any period required by law.</p>
+          <h2>Who receives it</h2>
+          <p>We do not pass your data to third parties unless required by law. Our hosting and email providers may access it under data processing agreements, within the European Economic Area or with adequate safeguards.</p>
+          <h2>Your rights</h2>
+          <p>You can exercise your rights of access, correction, deletion, objection, restriction and portability by writing to {c.email}. You may also complain to the Spanish Data Protection Agency (www.aepd.es).</p>
+        </Fragment>
+      )}
+
+      {kind === 'cookies' && lang === 'es' && (
+        <Fragment>
+          <p>Este sitio web no utiliza cookies de análisis, publicidad ni de terceros. Por eso no le mostramos un aviso de cookies.</p>
+          <p>Las fuentes tipográficas se sirven desde nuestro propio servidor, sin conexiones a servicios externos.</p>
+          <p>Si en el futuro incorporamos herramientas que utilicen cookies no necesarias, actualizaremos esta política y le pediremos su consentimiento antes de instalarlas.</p>
+        </Fragment>
+      )}
+      {kind === 'cookies' && lang === 'en' && (
+        <Fragment>
+          <p>This website does not use analytics, advertising or third-party cookies, which is why we do not show a cookie banner.</p>
+          <p>Fonts are served from our own server, without connections to outside services.</p>
+          <p>If we add tools that use non-essential cookies in the future, we will update this policy and ask for your consent before setting them.</p>
+        </Fragment>
+      )}
+    </div>
+  </section>
+</Base>

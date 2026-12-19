@@ -1,0 +1,9 @@
+---
+import V from '../../views/ServiceDetail.astro';
+import { serviceIds, serviceSlugs } from '../../i18n/routes';
+export function getStaticPaths() {
+  return serviceIds.map((id) => ({ params: { slug: serviceSlugs[id].es }, props: { id } }));
+}
+const { id } = Astro.props;
+---
+<V lang="es" id={id} />

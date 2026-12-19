@@ -1,0 +1,74 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../i18n/routes';
+import { company, ui } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const a = t.about;
+---
+<Base lang={lang} title={a.title} description={a.description} alt={routes.about[lang === 'es' ? 'en' : 'es']}>
+  <section class="page-hero">
+    <div class="container profile">
+      <!-- Replace with <img src="/founder.jpg" alt="..."> once the photo is ready. -->
+      <div class="photo" role="img" aria-label={a.photo}><span>{a.photo}</span></div>
+      <div class="hero-inner">
+        <p class="eyebrow">{a.role}</p>
+        <h1>{company.founderName}</h1>
+        <p class="lead">{a.intro}</p>
+        {company.linkedin && (
+          <div class="actions"><a class="btn btn-ghost" href={company.linkedin} rel="noopener"><Icon name="linkedin" size={18} /> LinkedIn</a></div>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="main block">
+        <h2 class="h2">{a.aboutH}</h2>
+        <p class="body">{a.p1}</p>
+        <p class="body">{a.p2}</p>
+      </div>
+      <aside class="side card facts">
+        {a.facts.map((f) => (
+          <div><p class="k">{f.k}</p><p>{f.v}</p></div>
+        ))}
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-head"><h2 class="h2">{a.expH}</h2></div>
+      <ul class="roles">
+        {a.roles.map((r) => (
+          <li>
+            <h3>{r.org}</h3>
+            <p class="role">{r.role}</p>
+            <p class="desc">{r.text}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={a.ctaH} />
+</Base>
+<style>
+  .profile { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
+  .profile .hero-inner { flex: 999 1 480px; min-width: 0; }
+  .photo { flex: 0 0 260px; aspect-ratio: 1; border-radius: 50%; background: #1d3443; display: flex; align-items: center; justify-content: center; color: #a9bcb7; font-size: 15px; text-align: center; padding: 24px; }
+  @media (max-width: 640px) { .photo { flex-basis: 180px; } }
+  .block { display: flex; flex-direction: column; gap: 18px; }
+  .body { font-size: 18px; line-height: 1.7; color: #33454e; }
+  .facts { align-self: flex-start; gap: 18px; }
+  .k { font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+  .roles { list-style: none; margin: 0; padding: 0; }
+  .roles li { display: flex; flex-wrap: wrap; gap: 6px 40px; padding: 22px 0; border-top: 1px solid var(--line); align-items: baseline; }
+  .roles h3 { flex: 1 1 300px; font-size: 20px; }
+  .role { flex: 1 1 200px; color: var(--teal); font-weight: 500; font-size: 16px; }
+  .desc { flex: 2 1 340px; color: var(--muted); font-size: 16px; }
+</style>

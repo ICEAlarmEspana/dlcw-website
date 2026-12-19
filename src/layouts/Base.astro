@@ -1,0 +1,160 @@
+---
+import '@fontsource/inter/latin-400.css';
+import '@fontsource/inter/latin-ext-400.css';
+import '@fontsource/inter/latin-500.css';
+import '@fontsource/inter/latin-ext-500.css';
+import '@fontsource/inter/latin-600.css';
+import '@fontsource/inter/latin-ext-600.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-ext-400.css';
+import '@fontsource/space-grotesk/latin-600.css';
+import '@fontsource/space-grotesk/latin-ext-600.css';
+import '@fontsource/space-grotesk/latin-700.css';
+import '@fontsource/space-grotesk/latin-ext-700.css';
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import { routes, serviceIds, servicePath, type Lang } from '../i18n/routes';
+import { services } from '../i18n/services';
+import { company, ui } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  /** Path of this same page in the other language. */
+  alt: string;
+  noindex?: boolean;
+}
+const { lang, title, description, alt, noindex = false } = Astro.props;
+const t = ui[lang];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const site = Astro.site ?? new URL('https://www.dlcwgestion.es');
+const here = new URL(Astro.url.pathname, site).href;
+const there = new URL(alt, site).href;
+const esUrl = lang === 'es' ? here : there;
+const enUrl = lang === 'en' ? here : there;
+const fullTitle = title.includes('DLCW') ? title : `${title} · DLCW Gestión`;
+const path = Astro.url.pathname;
+const isActive = (p: string) => (p === routes.home[lang] ? path === p : path.startsWith(p));
+const nav = [
+  { href: routes.services[lang], label: t.nav.services },
+  { href: `${routes.home[lang]}#como-trabajamos`, label: t.nav.how },
+  { href: routes.about[lang], label: t.nav.about },
+  { href: routes.contact[lang], label: t.nav.contact },
+];
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="canonical" href={here} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#0C1B26" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DLCW Gestión" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={here} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} />
+  </head>
+  <body>
+    <a class="skip" href="#contenido">{t.skip}</a>
+    <header class="site-header">
+      <div class="container bar">
+        <a href={routes.home[lang]} class="brand" aria-label="DLCW Gestión"><Logo dark /></a>
+        <nav class="desktop-nav" aria-label={t.menu}>
+          {nav.map((n) => (
+            <a href={n.href} aria-current={isActive(n.href) ? 'page' : undefined}>{n.label}</a>
+          ))}
+          <a class="btn btn-primary" href={routes.contact[lang]}>{t.quote}</a>
+          <a class="lang" href={alt} hreflang={other} lang={other} title={ui[other].langName}>{other.toUpperCase()}</a>
+        </nav>
+        <details class="mobile-nav">
+          <summary aria-label={t.menu}>
+            <svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16" /></svg>
+          </summary>
+          <div class="panel">
+            {nav.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a class="btn btn-primary" href={routes.contact[lang]}>{t.quote}</a>
+            <a href={alt} hreflang={other} lang={other}>{ui[other].langName}</a>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="container cols">
+        <div class="col brandcol">
+          <Logo dark />
+          <p>{t.footerTagline}</p>
+          <p>{t.area}</p>
+        </div>
+        <div class="col">
+          <h2>{t.footerCols.services}</h2>
+          {serviceIds.map((id) => <a href={servicePath(id, lang)}>{services[lang][id].title}</a>)}
+        </div>
+        <div class="col">
+          <h2>{t.footerCols.company}</h2>
+          <a href={routes.about[lang]}>{t.nav.about}</a>
+          <a href={routes.contact[lang]}>{t.nav.contact}</a>
+          <a href={alt} hreflang={other} lang={other}>{ui[other].langName}</a>
+        </div>
+        <div class="col">
+          <h2>{t.footerCols.legal}</h2>
+          <a href={routes.legal[lang]}>{t.footerLegal.legal}</a>
+          <a href={routes.privacy[lang]}>{t.footerLegal.privacy}</a>
+          <a href={routes.cookies[lang]}>{t.footerLegal.cookies}</a>
+        </div>
+      </div>
+      <div class="container base">
+        <span>© {year} {company.legalName} · CIF {company.cif}</span>
+        <span>{t.rights}</span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .site-header { background: var(--navy); color: var(--white); border-bottom: 1px solid #1d3443; position: relative; z-index: 10; }
+  .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 76px; }
+  .brand { text-decoration: none; }
+  .desktop-nav { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+  .desktop-nav a:not(.btn) { color: #dce6e3; text-decoration: none; padding: 8px 0; }
+  .desktop-nav a:not(.btn):hover, .desktop-nav a[aria-current='page'] { color: var(--white); }
+  .desktop-nav a[aria-current='page'] { box-shadow: inset 0 -2px 0 var(--mint); }
+  .desktop-nav .btn { min-height: 44px; padding: 0 18px; font-size: 15px; }
+  .desktop-nav .lang { border: 1px solid #3c5361; border-radius: 8px; padding: 10px 12px !important; font-weight: 600; font-size: 13px; }
+  .mobile-nav { display: none; }
+  .mobile-nav summary { list-style: none; cursor: pointer; width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; border: 1px solid #3c5361; border-radius: 8px; }
+  .mobile-nav summary::-webkit-details-marker { display: none; }
+  .mobile-nav .panel { position: absolute; left: 0; right: 0; top: 100%; background: var(--navy); border-bottom: 1px solid #1d3443; padding: 12px 20px 24px; display: flex; flex-direction: column; gap: 4px; }
+  .mobile-nav .panel a:not(.btn) { color: var(--white); text-decoration: none; padding: 12px 0; font-size: 17px; border-bottom: 1px solid #1d3443; }
+  .mobile-nav .panel .btn { margin: 12px 0 4px; }
+  @media (max-width: 960px) {
+    .desktop-nav { display: none; }
+    .mobile-nav { display: block; }
+  }
+
+  .site-footer { background: var(--ink-deep); color: var(--on-dark-muted); font-size: 15px; padding-top: 56px; }
+  .cols { display: grid; gap: 36px; grid-template-columns: 1.5fr repeat(3, 1fr); padding-bottom: 40px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 520px) { .cols { grid-template-columns: 1fr; } }
+  .col { display: flex; flex-direction: column; gap: 10px; }
+  .brandcol { gap: 16px; }
+  .col h2 { font-family: var(--font); font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--white); margin-bottom: 4px; }
+  .col a { color: var(--on-dark-muted); text-decoration: none; }
+  .col a:hover { color: var(--white); }
+  .base { border-top: 1px solid #1d3443; padding-top: 20px; padding-bottom: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; font-size: 14px; }
+</style>

@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { routes, type Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const p = t.servicesPage;
+---
+<Base lang={lang} title={p.title} description={p.description} alt={routes.services[lang === 'es' ? 'en' : 'es']}>
+  <section class="page-hero">
+    <div class="container hero-inner">
+      <nav class="crumbs" aria-label="breadcrumb"><a href={routes.home[lang]}>DLCW Gestión</a><span aria-hidden="true">/</span><span>{p.h1}</span></nav>
+      <h1>{p.h1}</h1>
+      <p class="lead">{p.lead}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container"><ServiceCards lang={lang} /></div>
+  </section>
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">{t.nav.how}</p>
+        <h2 class="h2">{t.home.howH}</h2>
+      </div>
+      <div class="steps">
+        {t.home.steps.map((s, i) => (
+          <div class="step"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{s.title}</h3><p>{s.text}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+  <CtaBand lang={lang} title={t.contact.h1} text={t.contact.text} />
+</Base>

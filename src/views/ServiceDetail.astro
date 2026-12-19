@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { contactPath, routes, servicePath, type Lang, type ServiceId } from '../i18n/routes';
+import { services } from '../i18n/services';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang; id: ServiceId }
+const { lang, id } = Astro.props;
+const t = ui[lang];
+const s = services[lang][id];
+const other: Lang = lang === 'es' ? 'en' : 'es';
+---
+<Base lang={lang} title={s.title} description={s.short} alt={servicePath(id, other)}>
+  <section class="page-hero">
+    <div class="container hero-inner">
+      <nav class="crumbs" aria-label="breadcrumb">
+        <a href={routes.home[lang]}>DLCW Gestión</a><span aria-hidden="true">/</span>
+        <a href={routes.services[lang]}>{t.nav.services}</a><span aria-hidden="true">/</span>
+        <span>{s.title}</span>
+      </nav>
+      <h1>{s.title}</h1>
+      <p class="lead">{s.intro}</p>
+      <div class="actions"><a class="btn btn-primary" href={contactPath(lang, id)}>{t.quote}</a></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container split">
+      <div class="main block">
+        <h2 class="h2">{t.service.includes}</h2>
+        <ul class="checklist">
+          {s.includes.map((x) => <li><Icon name="check" size={20} /><span>{x}</span></li>)}
+        </ul>
+      </div>
+      <aside class="side card">
+        <h2 class="side-h">{t.service.forWho}</h2>
+        <ul class="checklist small">
+          {s.forWho.map((x) => <li><Icon name="arrow" size={18} /><span>{x}</span></li>)}
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-white">
+    <div class="container">
+      <div class="section-head"><h2 class="h2">{t.service.how}</h2></div>
+      <div class="steps">
+        {s.steps.map((st, i) => (
+          <div class="step"><span class="num">{String(i + 1).padStart(2, '0')}</span><h3>{st.title}</h3><p>{st.text}</p></div>
+        ))}
+      </div>
+      <div class="result">
+        <p class="eyebrow">{t.service.result}</p>
+        <p class="result-text">{s.result}</p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} title={t.service.ctaH} text={t.service.ctaText} service={id} />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head"><h2 class="h2">{t.service.other}</h2></div>
+      <ServiceCards lang={lang} exclude={id} />
+    </div>
+  </section>
+</Base>
+<style>
+  .block { display: flex; flex-direction: column; gap: 24px; }
+  .side { align-self: flex-start; gap: 18px; }
+  .side-h { font-size: 21px; }
+  .small { font-size: 16px; color: var(--muted); }
+  .result { margin-top: 56px; padding: 28px 32px; border-radius: var(--radius); background: var(--mint-soft); display: flex; flex-direction: column; gap: 8px; }
+  .result-text { font-family: var(--display); font-size: clamp(20px, 2.4vw, 26px); line-height: 1.3; }
+</style>

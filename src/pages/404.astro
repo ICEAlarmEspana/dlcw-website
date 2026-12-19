@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { ui } from '../i18n/ui';
+const t = ui.es.notFound;
+const e = ui.en.notFound;
+---
+<Base lang="es" title={t.title} description={t.title} alt="/en/" noindex>
+  <section class="page-hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">404</p>
+      <h1>{t.h1}</h1>
+      <p class="lead" lang="en">{e.h1}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="/">{t.back}</a>
+        <a class="btn btn-ghost" href="/en/" lang="en">{e.back}</a>
+      </div>
+    </div>
+  </section>
+</Base>

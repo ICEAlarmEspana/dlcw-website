@@ -1,0 +1,183 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { routes, serviceIds, type Lang } from '../i18n/routes';
+import { services } from '../i18n/services';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const c = t.contact;
+const f = c.form;
+// Where the form posts to. Leave empty until a form service or backend is connected.
+const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
+---
+<Base lang={lang} title={c.title} description={c.description} alt={routes.contact[lang === 'es' ? 'en' : 'es']}>
+  <section class="contact">
+    <div class="container split">
+      <div class="side intro">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1>{c.h1}</h1>
+        <p class="lead">{c.text}</p>
+        <ul class="checklist points">
+          {c.points.map((p) => <li><Icon name="check" size={20} /><span>{p}</span></li>)}
+        </ul>
+      </div>
+      <div class="main">
+        <div class="form-card">
+          <form id="quote-form" data-endpoint={endpoint} novalidate>
+            <h2 class="part">{f.aboutYou}</h2>
+            <div class="row">
+              <label><span>{f.name} <span class="req" aria-hidden="true">*</span></span><input name="name" type="text" required autocomplete="name" /></label>
+              <label>{f.company}<input name="company" type="text" autocomplete="organization" /></label>
+            </div>
+            <div class="row">
+              <label><span>{f.email} <span class="req" aria-hidden="true">*</span></span><input name="email" type="email" required autocomplete="email" /></label>
+              <label>{f.phone}<input name="phone" type="tel" autocomplete="tel" /></label>
+            </div>
+            <h2 class="part">{f.aboutNeed}</h2>
+            <div class="row">
+              <label>{f.site}<input name="site" type="text" inputmode="url" autocomplete="url" placeholder={f.sitePlaceholder} /></label>
+              <label>{f.sector}<input name="sector" type="text" placeholder={f.sectorPlaceholder} /></label>
+            </div>
+            <div class="row">
+              <label>{f.teamSize}
+                <select name="team_size">
+                  <option value="">{f.choose}</option>
+                  {Object.entries(f.teamSizes).map(([v, l]) => <option value={v}>{l}</option>)}
+                </select>
+              </label>
+              <label>{f.timeline}
+                <select name="timeline">
+                  <option value="">{f.choose}</option>
+                  {Object.entries(f.timelines).map(([v, l]) => <option value={v}>{l}</option>)}
+                </select>
+              </label>
+            </div>
+            <label>{f.service}
+              <select name="service">
+                <option value="">{f.servicePlaceholder}</option>
+                {serviceIds.map((id) => <option value={id}>{services[lang][id].title}</option>)}
+                <option value="other">{f.other}</option>
+              </select>
+            </label>
+            <fieldset class="goals">
+              <legend>{f.goals}</legend>
+              <div class="goal-grid">
+                {Object.entries(f.goalList).map(([v, l]) => (
+                  <label class="check"><input type="checkbox" name="goals" value={v} /><span>{l}</span></label>
+                ))}
+              </div>
+            </fieldset>
+            <label><span>{f.message} <span class="req" aria-hidden="true">*</span></span>
+              <textarea name="message" rows="5" required placeholder={f.messageHint}></textarea>
+            </label>
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+            <label class="check">
+              <input name="privacy" type="checkbox" required />
+              <span>{f.privacyA}<a href={routes.privacy[lang]}>{f.privacyLink}</a>{f.privacyB}</span>
+            </label>
+            <p class="error" role="alert" hidden data-required={f.required} data-error={f.error}></p>
+            <button class="btn btn-teal" type="submit" data-sending={f.sending}>{f.send}</button>
+            <p class="notice">{f.notice}</p>
+          </form>
+          <div class="thanks" hidden tabindex="-1">
+            <span class="icon-tile"><Icon name="check" size={26} /></span>
+            <h2>{f.thanksH}</h2>
+            <p>{f.thanksText}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.getElementById('quote-form') as HTMLFormElement | null;
+  if (form) {
+    // Pre-select the service when arriving from a service page (?servicio=platform).
+    const wanted = new URLSearchParams(location.search).get('servicio');
+    const select = form.elements.namedItem('service') as HTMLSelectElement;
+    if (wanted && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+
+    const error = form.querySelector('.error') as HTMLParagraphElement;
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const thanks = form.parentElement!.querySelector('.thanks') as HTMLDivElement;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      error.hidden = true;
+      if (!form.checkValidity()) {
+        const first = form.querySelector(':invalid') as HTMLElement | null;
+        error.textContent = error.dataset.required ?? '';
+        error.hidden = false;
+        first?.focus();
+        return;
+      }
+      const fd = new FormData(form);
+      const data: Record<string, unknown> = Object.fromEntries(fd.entries());
+      data.goals = fd.getAll('goals');
+      if (data.website) return; // bot trap
+      delete data.website;
+      const endpoint = form.dataset.endpoint;
+      const label = button.textContent;
+      button.disabled = true;
+      button.textContent = button.dataset.sending ?? label;
+      try {
+        if (endpoint) {
+          const res = await fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+            body: JSON.stringify({ ...data, lang: document.documentElement.lang, page: location.href }),
+          });
+          if (!res.ok) throw new Error(String(res.status));
+        } else {
+          console.warn('Quote form has no endpoint yet (PUBLIC_FORM_ENDPOINT). Nothing was sent.', data);
+        }
+        form.hidden = true;
+        thanks.hidden = false;
+        thanks.focus();
+      } catch {
+        error.textContent = error.dataset.error ?? '';
+        error.hidden = false;
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
+
+<style>
+  .contact { background: var(--navy); color: var(--white); padding: 80px 0 96px; }
+  .intro { display: flex; flex-direction: column; gap: 18px; }
+  .intro h1 { font-size: clamp(34px, 4.5vw, 46px); }
+  .points { color: var(--on-dark); margin-top: 8px; }
+  .contact .lead { color: var(--on-dark); }
+  .contact .eyebrow { color: var(--mint); }
+  .points svg { color: var(--mint); }
+  .form-card { background: var(--white); color: var(--text); border-radius: 16px; padding: 32px; }
+  @media (max-width: 640px) { .form-card { padding: 22px; } }
+  form { display: flex; flex-direction: column; gap: 18px; }
+  .row { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+  label { display: flex; flex-direction: column; gap: 6px; font-size: 14px; font-weight: 500; color: #33454e; }
+  .req { color: var(--teal); }
+  input, select, textarea { font: inherit; font-size: 16px; padding: 12px 14px; border: 1px solid #b9c6c1; border-radius: 8px; background: var(--white); color: var(--text); width: 100%; min-height: 48px; }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: 3px solid var(--mint); outline-offset: 0; border-color: var(--teal); }
+  .part { font-size: 17px; margin: 6px 0 -4px; color: var(--navy); }
+  .part:not(:first-child) { padding-top: 14px; border-top: 1px solid #e3e8e6; }
+  .goals { border: 0; padding: 0; margin: 0; }
+  .goals legend { font-size: 14px; font-weight: 500; color: #33454e; margin-bottom: 10px; padding: 0; }
+  .goal-grid { display: grid; gap: 10px 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .goal-grid .check { font-size: 15px; }
+  .check { flex-direction: row; align-items: flex-start; gap: 12px; font-weight: 400; font-size: 15px; }
+  .check input { width: 22px; height: 22px; min-height: 0; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--teal); }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; }
+  .error { color: #a3261b; font-size: 15px; font-weight: 500; }
+  .notice { font-size: 13px; color: var(--muted); line-height: 1.5; }
+  button[disabled] { opacity: 0.7; cursor: progress; }
+  .thanks { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; padding: 48px 0; }
+  .thanks h2 { font-size: 26px; }
+  .thanks p { color: var(--muted); }
+</style>

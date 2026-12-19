@@ -1,0 +1,15 @@
+---
+import { contactPath, type Lang, type ServiceId } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+interface Props { lang: Lang; title: string; text?: string; service?: ServiceId }
+const { lang, title, text, service } = Astro.props;
+---
+<section class="cta-band">
+  <div class="container">
+    <div>
+      <h2>{title}</h2>
+      {text && <p>{text}</p>}
+    </div>
+    <a class="btn btn-white" href={contactPath(lang, service)}>{ui[lang].quote}</a>
+  </div>
+</section>
