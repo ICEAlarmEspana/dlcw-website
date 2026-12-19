@@ -55,13 +55,6 @@ const orgLd = {
   areaServed: ['ES', 'EU'],
   address: { '@type': 'PostalAddress', addressLocality: 'Torremolinos', addressRegion: 'Málaga', addressCountry: 'ES' },
   taxID: company.cif,
-  founder: {
-    '@type': 'Person',
-    name: company.founderName,
-    jobTitle: 'Administrador Único',
-    image: new URL('/lee-wakeman-720.jpg', site).href,
-    ...(company.linkedin ? { sameAs: [company.linkedin] } : {}),
-  },
   ...(isSet(company.email) ? { email: company.email } : {}),
 };
 ---
