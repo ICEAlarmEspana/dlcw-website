@@ -55,7 +55,13 @@ const orgLd = {
   areaServed: ['ES', 'EU'],
   address: { '@type': 'PostalAddress', streetAddress: 'Calle Grenoble, 22', postalCode: '04800', addressLocality: 'Albox', addressRegion: 'Almería', addressCountry: 'ES' },
   taxID: company.cif,
-  founder: { '@type': 'Person', name: company.founderName },
+  founder: {
+    '@type': 'Person',
+    name: company.founderName,
+    jobTitle: 'Administrador Único',
+    image: new URL('/lee-wakeman-720.jpg', site).href,
+    ...(company.linkedin ? { sameAs: [company.linkedin] } : {}),
+  },
   ...(isSet(company.email) ? { email: company.email } : {}),
 };
 ---
