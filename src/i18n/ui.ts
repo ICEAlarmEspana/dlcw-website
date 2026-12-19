@@ -60,7 +60,7 @@ export const ui = {
       ],
       aboutH: 'Quiénes somos',
       aboutText:
-        'DLCW Gestión es una consultora con sede en Almería. Nuestro fundador ha creado y dirige empresas en los sectores de asistencia, salud y tecnología, y ha desarrollado las plataformas que las gestionan.',
+        'DLCW Gestión es una consultora con oficina en Torremolinos (Málaga) que trabaja en toda España. Nuestro fundador ha creado y dirige empresas en los sectores de asistencia, salud y tecnología, y ha desarrollado las plataformas que las gestionan.',
       aboutLink: 'Conozca a nuestro fundador',
     },
     servicesPage: {
@@ -83,7 +83,7 @@ export const ui = {
       description: 'DLCW Gestión y su fundador, Lee Wakeman: empresario que ha creado y dirige empresas de asistencia, cuidados y tecnología en España.',
       role: 'Fundador y Administrador Único · DLCW Gestión',
       intro:
-        'Empresario afincado en Almería. He creado y dirijo empresas de teleasistencia, cuidados a domicilio y tecnología, y he desarrollado las plataformas que las gestionan día a día.',
+        'Empresario con base en Torremolinos. He creado y dirijo empresas de teleasistencia, cuidados a domicilio y tecnología, y he desarrollado las plataformas que las gestionan día a día.',
       linkedin: 'Ver perfil en LinkedIn',
       talk: 'Hablemos',
       photoAlt: 'Lee Wakeman, fundador de DLCW Gestión',
@@ -92,12 +92,12 @@ export const ui = {
       companyText:
         'DLCW Gestión nace de una idea sencilla: las empresas funcionan mejor cuando están bien organizadas y tienen sus propias herramientas. Entramos en el negocio, entendemos cómo funciona y lo ayudamos a crecer con orden, con números claros y con una plataforma hecha a su medida. Trabajamos en toda España y en Europa.',
       aboutH: 'Sobre mí',
-      p1: 'Desde 2008 me dedico a que las personas estén atendidas cuando más lo necesitan. Dirigí Angels Emergency Response en Almería y en 2019 la transformé en ICE Alarm España, un servicio de seguridad y emergencias 24 horas para residentes extranjeros en toda España. Fundé también Angels Nursing Care, con cuidados y enfermería a domicilio en la Costa de Almería, la Costa Cálida y la Costa Blanca. Además dirijo Care Conneqt, un centro de atención sanitaria que gestiona llamadas y servicios en España y en los Países Bajos, y soy consejero delegado de Grupo Asistencial Mediterráneo, sociedad de inversión en el sector sanitario.',
+      p1: 'Desde 2008 me dedico a que las personas estén atendidas cuando más lo necesitan. Dirigí Angels Emergency Response y en 2019 la transformé en ICE Alarm España, un servicio de seguridad y emergencias 24 horas para residentes extranjeros en toda España. Fundé también Angels Nursing Care, con cuidados y enfermería a domicilio en la Costa de Almería, la Costa Cálida y la Costa Blanca. Además dirijo Care Conneqt, un centro de atención sanitaria que gestiona llamadas y servicios en España y en los Países Bajos, y soy consejero delegado de Grupo Asistencial Mediterráneo, sociedad de inversión en el sector sanitario.',
       p2: 'Para gestionar esas empresas construí mis propias plataformas: clientes, equipos, facturación e informes en un solo lugar. Algunas se ofrecen hoy en alquiler a otras empresas, que pagan una cuota mensual por usarlas sin tener que desarrollarlas.',
       p3: 'Fundé DLCW Gestión para poner esa experiencia al servicio de otras empresas: ayudarlas a organizarse, a decidir con datos y a funcionar con sistemas propios, con el mismo enfoque práctico que aplico en mis negocios.',
       facts: [
-        { k: 'Sede', v: 'Albox (Almería), España' },
-        { k: 'Ámbito', v: 'España y Europa' },
+        { k: 'Oficina', v: 'Torremolinos (Málaga)' },
+        { k: 'Ámbito', v: 'Toda España y Europa' },
         { k: 'Idiomas', v: 'Español, inglés' },
         { k: 'Sectores', v: 'Asistencia, salud y tecnología' },
         { k: 'Experiencia', v: 'Más de 18 años dirigiendo empresas' },
@@ -113,7 +113,7 @@ export const ui = {
         { org: 'DLCW Gestión S.L.', role: 'Fundador y Administrador Único', text: 'Consultoría de gestión empresarial. Entramos en las empresas para ordenar su gestión, mejorar sus números y dotarlas de plataformas propias, hechas a medida o en alquiler, con dirección bajo demanda cuando hace falta.' },
         { org: 'Grupo Asistencial Mediterráneo S.L.', role: 'Consejero Delegado (CEO)', text: 'Sociedad de inversión en el sector sanitario y asistencial: participa en empresas de teleasistencia, cuidados y atención al paciente, y dirige su estrategia y crecimiento.' },
         { org: 'ICE Alarm España S.L.', role: 'Director', period: '2019 – hoy', text: 'Seguridad y asistencia de emergencia 24 horas para residentes extranjeros en España: enlace con emergencias, traducción médica y consejo inmediato de enfermería. Colgantes y relojes con GPS, llamada bidireccional y detección de caídas, ficha médica completa de cada cliente y avisos a la familia. Próximamente, control de glucosa en casa con dispositivos conectados.', url: 'https://www.icealarm.es' },
-        { org: 'Angels Emergency Response', role: 'Director General', period: '2008 – 2019', text: 'Servicio de seguridad y emergencias para residentes extranjeros con sede en Almería. En 2019 se transformó, con una inversión importante, en ICE Alarm España S.L.' },
+        { org: 'Angels Emergency Response', role: 'Director General', period: '2008 – 2019', text: 'Servicio de seguridad y emergencias para residentes extranjeros en España. En 2019 se transformó, con una inversión importante, en ICE Alarm España S.L.' },
         { org: 'Angels Nursing Care', role: 'Fundador', text: 'Uno de los mayores proveedores de enfermería y cuidados a domicilio del sur de España: cuidado interno, cuidados de vacaciones, ayuda en el hogar y vivienda con apoyo para jubilados en la Costa de Almería, la Costa Cálida y la Costa Blanca.', url: 'https://www.angelsnursingcare.com' },
         { org: 'Care Conneqt', role: 'Dirección', text: 'Centro de atención sanitaria (call centre) que gestiona llamadas, alarmas y servicios de cuidado para clientes en España y en los Países Bajos.', url: 'https://careconneqt.es' },
         { org: 'LifeLink Sync', role: 'Creador', text: 'Servicio de protección y emergencias para familias: SOS con un toque, avisos inmediatos a la familia, ubicación en directo y asistente con IA las 24 horas, en España, Reino Unido y Países Bajos.', url: 'https://www.lifelink-sync.com' },
@@ -216,7 +216,7 @@ export const ui = {
       ],
       aboutH: 'About us',
       aboutText:
-        'DLCW Gestión is a consultancy based in Almería. Our founder has built and runs companies in care, health and technology, and developed the platforms that manage them.',
+        'DLCW Gestión is a consultancy with an office in Torremolinos (Málaga), working across Spain. Our founder has built and runs companies in care, health and technology, and developed the platforms that manage them.',
       aboutLink: 'Meet our founder',
     },
     servicesPage: {
@@ -239,7 +239,7 @@ export const ui = {
       description: 'DLCW Gestión and its founder, Lee Wakeman: an entrepreneur who has built and runs care, health and technology companies in Spain.',
       role: 'Founder and Sole Director · DLCW Gestión',
       intro:
-        'Entrepreneur based in Almería. I have built and run companies in telecare, home care and technology, and developed the platforms that manage them every day.',
+        'Entrepreneur based in Torremolinos. I have built and run companies in telecare, home care and technology, and developed the platforms that manage them every day.',
       linkedin: 'View LinkedIn profile',
       talk: "Let's talk",
       photoAlt: 'Lee Wakeman, founder of DLCW Gestión',
@@ -248,12 +248,12 @@ export const ui = {
       companyText:
         'DLCW Gestión started from a simple idea: companies work better when they are well organised and have their own tools. We get inside the business, understand how it works and help it grow with order, clear numbers and a platform built for it. We work across Spain and Europe.',
       aboutH: 'About me',
-      p1: 'Since 2008 my work has been about making sure people get help when they need it most. I ran Angels Emergency Response in Almería and in 2019 turned it into ICE Alarm España, a 24/7 safety and emergency service for expatriates across Spain. I also founded Angels Nursing Care, providing home care and nursing across the Costa Almería, Costa Cálida and Costa Blanca. I also run Care Conneqt, a healthcare call centre handling calls and services in Spain and the Netherlands, and am CEO of Grupo Asistencial Mediterráneo, a healthcare investment company.',
+      p1: 'Since 2008 my work has been about making sure people get help when they need it most. I ran Angels Emergency Response and in 2019 turned it into ICE Alarm España, a 24/7 safety and emergency service for expatriates across Spain. I also founded Angels Nursing Care, providing home care and nursing across the Costa Almería, Costa Cálida and Costa Blanca. I also run Care Conneqt, a healthcare call centre handling calls and services in Spain and the Netherlands, and am CEO of Grupo Asistencial Mediterráneo, a healthcare investment company.',
       p2: 'To run those companies I built my own platforms: clients, teams, invoicing and reports in one place. Some are now leased to other companies, which pay a monthly fee to use them without having to build them.',
       p3: 'I founded DLCW Gestión to put that experience to work for other companies: helping them get organised, decide with data and run on their own systems, with the same practical approach I use in my own businesses.',
       facts: [
-        { k: 'Based in', v: 'Albox (Almería), Spain' },
-        { k: 'Working across', v: 'Spain and Europe' },
+        { k: 'Office', v: 'Torremolinos (Málaga)' },
+        { k: 'Working across', v: 'All of Spain and Europe' },
         { k: 'Languages', v: 'Spanish, English' },
         { k: 'Sectors', v: 'Care, health and technology' },
         { k: 'Experience', v: 'Over 18 years running companies' },
@@ -269,7 +269,7 @@ export const ui = {
         { org: 'DLCW Gestión S.L.', role: 'Founder and Sole Director', text: 'Business management consultancy. We get inside companies to organise how they are run, improve their numbers and give them their own platforms, custom-built or leased, with management on demand when needed.' },
         { org: 'Grupo Asistencial Mediterráneo S.L.', role: 'Chief Executive Officer', text: 'Healthcare investment company: it holds stakes in telecare, home care and patient support companies and leads their strategy and growth.' },
         { org: 'ICE Alarm España S.L.', role: 'Director', period: '2019 – present', text: '24/7 safety and emergency support for expatriates in Spain: emergency liaison, medical translation and immediate nurse advice. GPS pendants and watches with two-way calling and fall detection, a full medical file for every client and regular updates to families. Coming next: home blood-sugar monitoring with connected devices.', url: 'https://www.icealarm.es' },
-        { org: 'Angels Emergency Response', role: 'Managing Director', period: '2008 – 2019', text: 'Safety and emergency service for expatriates, based in Almería. In 2019 it was rebranded, with significant investment, as ICE Alarm España S.L.' },
+        { org: 'Angels Emergency Response', role: 'Managing Director', period: '2008 – 2019', text: 'Safety and emergency service for expatriates in Spain. In 2019 it was rebranded, with significant investment, as ICE Alarm España S.L.' },
         { org: 'Angels Nursing Care', role: 'Founder', text: 'One of the largest nursing and home care providers in southern Spain: live-in care, holiday care, home help and supported living for retirees across the Costa Almería, Costa Cálida and Costa Blanca.', url: 'https://www.angelsnursingcare.com' },
         { org: 'Care Conneqt', role: 'Management', text: 'Healthcare call centre handling calls, alarms and care services for clients in Spain and the Netherlands.', url: 'https://careconneqt.es' },
         { org: 'LifeLink Sync', role: 'Creator', text: 'Family protection and emergency service: one-touch SOS, instant family alerts, live location sharing and a 24/7 AI assistant, in Spain, the UK and the Netherlands.', url: 'https://www.lifelink-sync.com' },
