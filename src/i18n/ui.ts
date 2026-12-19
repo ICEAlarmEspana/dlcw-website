@@ -2,7 +2,8 @@ import type { Lang } from './routes';
 
 /**
  * Company details. Fill in the [brackets] once the paperwork is final.
- * They appear in the footer and on the legal pages.
+ * They appear in the footer and on the legal pages. Public pages hide a
+ * value that is still a [placeholder] (see isSet), the legal pages show it.
  */
 export const company = {
   legalName: 'DLCW Gestión S.L.',
@@ -10,9 +11,12 @@ export const company = {
   address: '[Domicilio social], Almería, España',
   registry: '[Registro Mercantil de Almería, tomo, folio, hoja e inscripción]',
   email: '[correo@dominio.es]',
-  founderName: '[Nombre y apellidos]',
+  founderName: 'Lee Wakeman',
   linkedin: '', // e.g. https://www.linkedin.com/in/...
 };
+
+/** False while a value is still a [placeholder]. */
+export const isSet = (v: string | undefined | null): v is string => !!v && !v.trim().startsWith('[');
 
 export const ui = {
   es: {
@@ -81,7 +85,7 @@ export const ui = {
       facts: [
         { k: 'Sede', v: 'Almería, España' },
         { k: 'Ámbito', v: 'España y Europa' },
-        { k: 'Idiomas', v: '[Español, inglés]' },
+        { k: 'Idiomas', v: 'Español, inglés' },
       ],
       expH: 'Experiencia',
       roles: [
@@ -214,7 +218,7 @@ export const ui = {
       facts: [
         { k: 'Based in', v: 'Almería, Spain' },
         { k: 'Working across', v: 'Spain and Europe' },
-        { k: 'Languages', v: '[Spanish, English]' },
+        { k: 'Languages', v: 'Spanish, English' },
       ],
       expH: 'Experience',
       roles: [

@@ -3,17 +3,18 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { routes, type Lang } from '../i18n/routes';
-import { company, ui } from '../i18n/ui';
+import { company, isSet, ui } from '../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const a = t.about;
+const initials = company.founderName.split(/\s+/).map((w) => w[0]).join('').slice(0, 2).toUpperCase();
 ---
 <Base lang={lang} title={a.title} description={a.description} alt={routes.about[lang === 'es' ? 'en' : 'es']}>
   <section class="page-hero">
     <div class="container profile">
       <!-- Replace with <img src="/founder.jpg" alt="..."> once the photo is ready. -->
-      <div class="photo" role="img" aria-label={a.photo}><span>{a.photo}</span></div>
+      <div class="photo" aria-hidden="true"><span class="initials">{initials}</span></div>
       <div class="hero-inner">
         <p class="eyebrow">{a.role}</p>
         <h1>{company.founderName}</h1>
@@ -29,7 +30,7 @@ const a = t.about;
     <div class="container split">
       <div class="main block">
         <h2 class="h2">{a.aboutH}</h2>
-        <p class="body">{a.p1}</p>
+        {isSet(a.p1) && <p class="body">{a.p1}</p>}
         <p class="body">{a.p2}</p>
       </div>
       <aside class="side card facts">
@@ -48,7 +49,7 @@ const a = t.about;
           <li>
             <h3>{r.org}</h3>
             <p class="role">{r.role}</p>
-            <p class="desc">{r.text}</p>
+            <p class="desc">{isSet(r.text) ? r.text : ""}</p>
           </li>
         ))}
       </ul>
@@ -60,7 +61,9 @@ const a = t.about;
 <style>
   .profile { display: flex; flex-wrap: wrap; gap: 48px; align-items: center; }
   .profile .hero-inner { flex: 999 1 480px; min-width: 0; }
-  .photo { flex: 0 0 260px; aspect-ratio: 1; border-radius: 50%; background: #1d3443; display: flex; align-items: center; justify-content: center; color: #a9bcb7; font-size: 15px; text-align: center; padding: 24px; }
+  .photo { flex: 0 0 260px; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 30% 25%, #135b5e, #0b2a36 70%); border: 2px solid var(--mint); display: flex; align-items: center; justify-content: center; }
+  .initials { font-family: var(--display); font-weight: 600; font-size: 72px; letter-spacing: 2px; color: var(--white); }
+  @media (max-width: 640px) { .initials { font-size: 52px; } }
   @media (max-width: 640px) { .photo { flex-basis: 180px; } }
   .block { display: flex; flex-direction: column; gap: 18px; }
   .body { font-size: 18px; line-height: 1.7; color: #33454e; }
