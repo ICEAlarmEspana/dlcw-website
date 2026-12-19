@@ -25,7 +25,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
       </div>
       <div class="main">
         <div class="form-card">
-          <form id="quote-form" data-endpoint={endpoint} novalidate>
+          <form id="quote-form" data-endpoint={endpoint} data-lang={lang} novalidate>
             <h2 class="part">{f.aboutYou}</h2>
             <div class="row">
               <label><span>{f.name} <span class="req" aria-hidden="true">*</span></span><input name="name" type="text" required autocomplete="name" /></label>
@@ -128,7 +128,7 @@ const endpoint = import.meta.env.PUBLIC_FORM_ENDPOINT ?? '';
           const res = await fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-            body: JSON.stringify({ ...data, lang: document.documentElement.lang, page: location.href }),
+            body: JSON.stringify({ ...data, lang: form.dataset.lang, page: location.href }),
           });
           if (!res.ok) throw new Error(String(res.status));
         } else {
