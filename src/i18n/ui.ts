@@ -7,9 +7,14 @@ import type { Lang } from './routes';
  */
 export const company = {
   legalName: 'DLCW Gestión S.L.',
-  cif: '[CIF]',
-  address: '[Domicilio social], Almería, España',
-  registry: '[Registro Mercantil de Almería, tomo, folio, hoja e inscripción]',
+  // Provisional NIF from the AEAT (11/12/2026). Same number once it becomes definitive.
+  cif: 'B32584658',
+  address: 'Calle Grenoble, 22, 04800 Albox (Almería), España',
+  // Update with tomo, folio, hoja and inscripción once the Registro Mercantil confirms.
+  registry:
+    'Constituida por escritura otorgada el 11 de diciembre de 2026 ante el notario de Vera D. Jorge Cadórniga Díaz, n.º 2568 de protocolo. Inscripción en el Registro Mercantil de Almería en trámite.',
+  registryEn:
+    'Incorporated by public deed of 11 December 2026 before the Vera notary Jorge Cadórniga Díaz, protocol no. 2568. Registration with the Almería Commercial Registry in progress.',
   email: '[correo@dominio.es]',
   founderName: 'Lee Wakeman',
   linkedin: '', // e.g. https://www.linkedin.com/in/...

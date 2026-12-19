@@ -53,7 +53,8 @@ const orgLd = {
   image: ogImage,
   description: ui.es.home.description,
   areaServed: ['ES', 'EU'],
-  address: { '@type': 'PostalAddress', addressLocality: 'Almería', addressCountry: 'ES' },
+  address: { '@type': 'PostalAddress', streetAddress: 'Calle Grenoble, 22', postalCode: '04800', addressLocality: 'Albox', addressRegion: 'Almería', addressCountry: 'ES' },
+  taxID: company.cif,
   founder: { '@type': 'Person', name: company.founderName },
   ...(isSet(company.email) ? { email: company.email } : {}),
 };
